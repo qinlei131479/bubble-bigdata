@@ -24,7 +24,7 @@ object SogouQueryAnalysis {
       SparkContext.getOrCreate(sparkConf)
     }
     // TODO: 1、读取搜狗搜索数据分析
-    val sogouRDD: RDD[String] = sc.textFile("datas/sogou/Sogou.sample", minPartitions = 2)
+    val sogouRDD: RDD[String] = sc.textFile("datas/spark/sogou/Sogou.sample", minPartitions = 2)
     //    println(s"Count = ${sogouRDD.count()}")
     //    println(sogouRDD.first())
     // TODO: 2、数据ETL操作

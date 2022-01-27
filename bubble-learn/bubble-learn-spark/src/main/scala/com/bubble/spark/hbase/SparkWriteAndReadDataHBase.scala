@@ -42,7 +42,8 @@ object SparkWriteAndReadDataHBase {
    */
   def write(sc: SparkContext, conf: Configuration): Unit = {
     // TODO: 1、读取数据，封装RDD
-    val inputRDD: RDD[String] = sc.textFile("datas/wordCount.data", minPartitions = 2)
+    val inputRDD: RDD[String] = sc
+      .textFile("datas/spark/wordCount.data", minPartitions = 2)
     // TODO: 2、处理分析数据，调用RDD中transformation函数
     val resultRDD: RDD[(String, Int)] = inputRDD
       //过滤无效数据

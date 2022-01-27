@@ -6,6 +6,8 @@ import org.apache.spark.{SparkConf, SparkContext}
 /**
  * 基于Scala语言使用SparkCore编程实现词频统计：WordCount
  * 从HDFS上读取数据，统计WordCount，并将结果保存到HDFS上
+ *
+ * 注意：当前为测试环境，需要删除resources下Hadoop相关配置，或者在HDFS下创建datas/wordcount.data也可
  */
 object SparkWordCount {
 
@@ -26,7 +28,7 @@ object SparkWordCount {
       .reduceByKey((temp, item) => temp + item)
     // TODO：3、保存数据，将最终RDD结果保存到外部存储系统
     resultRDD.foreach(tuple => println(tuple))
-    //    resultRDD.saveAsTextFile(s"datas/wc-output-${System.nanoTime()}")
+    resultRDD.saveAsTextFile(s"datas/wc-output-${System.nanoTime()}")
     // TODO：4、排序
     resultRDD
       .map(tuple => tuple.swap)
