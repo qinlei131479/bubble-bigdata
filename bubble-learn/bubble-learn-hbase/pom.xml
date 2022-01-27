@@ -8,8 +8,77 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
-
     <artifactId>bubble-learn-hbase</artifactId>
+    <description>Hadoop大数据 HBase学习</description>
 
+    <dependencies>
+    <!--lombok-->
+    <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <version>${lombok.version}</version>
+    </dependency>
+    <!-- hutool -->
+    <dependency>
+        <groupId>cn.hutool</groupId>
+        <artifactId>hutool-all</artifactId>
+        <version>${hutool.version}</version>
+    </dependency>
+    <!-- hbase-client -->
+    <dependency>
+        <groupId>org.apache.hbase</groupId>
+        <artifactId>hbase-client</artifactId>
+        <version>${hbase.version}</version>
+    </dependency>
+    <!-- Xml操作相关 -->
+    <dependency>
+        <groupId>com.github.cloudecho</groupId>
+        <artifactId>xmlbean</artifactId>
+        <version>1.5.5</version>
+    </dependency>
+    <!-- fastjson -->
+    <dependency>
+        <groupId>com.alibaba</groupId>
+        <artifactId>fastjson</artifactId>
+        <version>1.2.79</version>
+    </dependency>
 
+    <!-- poi office文档操作 -->
+    <!-- poi -->
+    <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi</artifactId>
+        <version>4.1.2</version>
+    </dependency>
+    <!-- poi-ooxml -->
+    <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi-ooxml</artifactId>
+        <version>4.1.2</version>
+    </dependency>
+    <!-- poi-ooxml-schemas -->
+    <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi-ooxml-schemas</artifactId>
+        <version>4.1.2</version>
+    </dependency>
+
+    <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <scope>test</scope>
+    </dependency>
+
+    <!-- phoenix 客户端 -->
+    <!--        <dependency>-->
+    <!--            <groupId>org.apache.phoenix</groupId>-->
+    <!--            <artifactId>phoenix-core</artifactId>-->
+    <!--            <version>5.0.0-HBase-2.0</version>-->
+    <!--        </dependency>-->
+    <!--        <dependency>-->
+    <!--            <groupId>org.apache.phoenix</groupId>-->
+    <!--            <artifactId>phoenix-queryserver-client</artifactId>-->
+    <!--            <version>5.0.0-HBase-2.0</version>-->
+    <!--        </dependency>-->
+    </dependencies>
 </project>

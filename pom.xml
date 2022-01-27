@@ -16,8 +16,44 @@
     </modules>
 
     <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
+        <!-- 定义大数据Hadoop相关版本 -->
+        <scala.version>2.12.15</scala.version>
+        <scala.binary.version>2.12</scala.binary.version>
+        <spark.version>3.1.2</spark.version>
+        <spark.janino.version>3.0.16</spark.janino.version>
+        <hadoop.version>3.2.2</hadoop.version>
+        <hanlp.version>portable-1.8.2</hanlp.version>
+        <mysql.version>8.0.27</mysql.version>
+        <hbase.version>2.4.9</hbase.version>
+        <ip2region.version>1.7.2</ip2region.version>
+        <typesafe.config.version>1.4.1</typesafe.config.version>
+
+        <lombok.version>1.18.8</lombok.version>
+        <hutool.version>5.4.7</hutool.version>
+        <spring-boot.version>2.4.2</spring-boot.version>
     </properties>
 
+    <dependencyManagement>
+        <dependencies>
+            <!-- spring boot 依赖 -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <repositories>
+        <repository>
+            <id>public</id>
+            <name>aliyun nexus</name>
+            <url>https://maven.aliyun.com/repository/public</url>
+        </repository>
+    </repositories>
 </project>
