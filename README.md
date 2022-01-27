@@ -5,7 +5,17 @@
 
 #### 软件架构
 软件架构说明
+bubble  -- https://gitee.com/qinlei1513/bubble
 
+bubble
+├── bubble-common -- 系统公共模块
+     ├── pig-common-bom -- 全局依赖管理控制（待开发）
+     └── pig-common-core -- 公共工具类核心包（待开发）
+└── bubble-learn
+     └── bubble-learn-ads -- 广告报表离线实战
+     ├── bubble-learn-mapreduce -- mapreduce学习
+     ├── bubble-learn-hbase -- hbase学习
+     └── bubble-learn-spark -- spark学习
 
 #### 安装教程
 
