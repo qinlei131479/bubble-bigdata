@@ -1,0 +1,126 @@
+package com.bubble.ads.report
+
+import com.bubble.ads.config.AppConfig
+import org.apache.spark.internal.Logging
+import org.apache.spark.sql.types.StringType
+import org.apache.spark.sql.{DataFrame, Row, SaveMode}
+
+import java.sql.{Connection, DriverManager, PreparedStatement}
+
+/**
+ * 报表开发:按照地域维度(省份和城市)分组统计广告被点击次数
+ * 地域分布统计:region_stat_analysis
+ */
+object RegionStateReport extends Logging {
+
+  /**
+   *
+   * 不同业务报表统计分析时，两步骤:
+   * 1、编写SQL或者DSL分析
+   * 2、将分析结果保存MySQL数据库表中
+   *
+   * @param dataFrame df
+   */
+  def doReport(dataFrame: DataFrame): Unit = {
+    // 导入隐式转换及函数库
+    import dataFrame.sparkSession.implicits._
+    import org.apache.spark.sql.functions._
+
+    // 1、使用DSL(调用DataFrame API)报表开发
+    val resultDF: DataFrame = dataFrame
+      // 按照地域维度分组(省份和城市)
+      .groupBy($"province", $"city")
+      // 直接count函数统计，列名称为count
+      .count()
+      // 按照次数进行降序排序
+      .orderBy($"count".desc)
+      // 添加报表字段(报表统计的日期)
+      .withColumn(
+        "report_date", // 报表日期字段
+        date_sub(current_date(), 1).cast(StringType)
+      )
+    //    resultDF.printSchema()
+    //    resultDF.show(50, truncate = false)
+    //  2、保存分析报表结果到MySQL表中
+    //    saveResultToMySQL(resultDF)
+    // 将DataFrame转换为RDD操作，或者转换为Dataset操作
+    resultDF.coalesce(1).rdd.foreachPartition(iter => saveToMySQL(iter))
+  }
+
+  /**
+   * 保存数据至MySQL数据库，使用函数foreachPartition对每个分区数据操作，主键存在时更新，不存在时插入
+   * 方式一:
+   * REPLACE INTO test(title,uid) VALUES ('1234657','1003');
+   * 方式二:（推荐）
+   * INSERT INTO table (a,b,c) VALUES (1,2,3) ON DUPLICATE KEY UPDATE c=c+1;
+   *
+   * @param datas 数据
+   */
+  def saveToMySQL(datas: Iterator[Row]): Unit = {
+    // a. 加载驱动类
+    Class.forName(AppConfig.MYSQL_JDBC_DRIVER)
+    // 声明变量
+    var conn: Connection = null
+    var pstmt: PreparedStatement = null
+    try {
+      // b. 获取连接
+      conn = DriverManager.getConnection(
+        AppConfig.MYSQL_JDBC_URL,
+        AppConfig.MYSQL_JDBC_USERNAME,
+        AppConfig.MYSQL_JDBC_PASSWORD
+      )
+      // c. 获取PreparedStatement对象
+      val insertSql =
+        """ |INSERT
+          |INTO
+          | hadoop.region_stat_analysis
+          | (report_date, province, city, count)
+          |VALUES (?, ?, ?, ?)
+          | ON DUPLICATE KEY UPDATE
+          | count=VALUES (count)
+          |""".stripMargin
+      pstmt = conn.prepareStatement(insertSql)
+      conn.setAutoCommit(false)
+      // d. 将分区中数据插入到表中，批量插入
+      datas.foreach { row =>
+        pstmt.setString(1, row.getAs[String]("report_date"))
+        pstmt.setString(2, row.getAs[String]("province"))
+        pstmt.setString(3, row.getAs[String]("city"))
+        pstmt.setLong(4, row.getAs[Long]("count"))
+        // 加入批次
+        pstmt.addBatch()
+      }
+      // TODO: 批量插入
+      pstmt.executeBatch()
+      conn.commit()
+    } catch {
+      case e: Exception => e.printStackTrace()
+    } finally {
+      if (null != pstmt) pstmt.close()
+      if (null != conn) conn.close()
+    }
+  }
+
+  /**
+   * 保存数据至MySQL表中，直接使用DataFrame Writer操作，但是不符合实际应用需求
+   *
+   * @param dataFrame df
+   */
+  def saveResultToMySQL(dataFrame: DataFrame): Unit = {
+    dataFrame
+      .coalesce(1)
+      .write
+      // Overwrite表示，当表存在时，先删除表，再创建表和插入数据, 所以不用此种方式
+      //.mode(SaveMode.Overwrite)
+      // TODO: 当多次运行程序时，比如对某日广告数据报表分析运行两次，由于报表结果主键存在数据库表中，产生 冲突，导致报错失败
+      .mode(SaveMode.Append)
+      .format("jdbc")
+      // 设置MySQL数据库相关属性
+      .option("driver", AppConfig.MYSQL_JDBC_DRIVER)
+      .option("url", AppConfig.MYSQL_JDBC_URL)
+      .option("user", AppConfig.MYSQL_JDBC_USERNAME)
+      .option("password", AppConfig.MYSQL_JDBC_PASSWORD)
+      .option("dbtable", "hadoop.region_stat_analysis")
+      .save()
+  }
+}
