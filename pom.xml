@@ -6,7 +6,14 @@
 
     <groupId>com.bubble</groupId>
     <artifactId>bubble</artifactId>
+    <packaging>pom</packaging>
     <version>1.0-SNAPSHOT</version>
+
+    <!-- 所有子模块 -->
+    <modules>
+        <module>bubble-common</module>
+        <module>bubble-learn</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
