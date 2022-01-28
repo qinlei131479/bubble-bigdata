@@ -1,4 +1,4 @@
-package com.bubble.spark.sogou
+package com.bubble.spark.core
 
 import com.bubble.spark.entity.SogouRecord
 import com.hankcs.hanlp.HanLP
@@ -8,7 +8,6 @@ import org.apache.spark.storage.StorageLevel
 import org.apache.spark.{SparkConf, SparkContext}
 
 import java.util
-import scala.collection.JavaConverters._
 
 /**
  * 搜狗查询数据分析

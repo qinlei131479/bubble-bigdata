@@ -1,4 +1,4 @@
-package com.bubble.spark.hive
+package com.bubble.spark.sql
 
 import org.apache.spark.sql.SparkSession
 

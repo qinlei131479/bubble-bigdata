@@ -1,4 +1,4 @@
-package com.bubble.spark.mysql
+package com.bubble.spark.core
 
 import org.apache.hadoop.hbase.client.Result
 import org.apache.hadoop.hbase.io.ImmutableBytesWritable

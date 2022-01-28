@@ -35,7 +35,7 @@ class HBaseConnUtil {
    * @return
    */
   def writeData(tableName: String): Configuration = {
-    getConf(tableName, false)
+    getConf(tableName, isRead = false)
   }
 
   /**
@@ -45,6 +45,6 @@ class HBaseConnUtil {
    * @return
    */
   def readData(tableName: String): Configuration = {
-    getConf(tableName, true)
+    getConf(tableName, isRead = true)
   }
 }

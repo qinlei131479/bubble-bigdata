@@ -1,4 +1,4 @@
-package com.bubble.spark.hbase
+package com.bubble.spark.core
 
 import com.bubble.spark.util.HBaseConnUtil
 import org.apache.hadoop.conf.Configuration
