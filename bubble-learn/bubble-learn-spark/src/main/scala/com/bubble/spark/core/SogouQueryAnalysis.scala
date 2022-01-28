@@ -45,6 +45,7 @@ object SogouQueryAnalysis {
     // 由于数据被使用多次，需要缓存
     etlRDD.persist(StorageLevel.MEMORY_AND_DISK)
     // TODO: 搜索关键词统计
+    import scala.collection.JavaConverters._
     val resultRDD: RDD[(String, Int)] = etlRDD
       .filter(record => null != record.queryWords && record.queryWords.trim.length > 0)
       .flatMap { record => {
