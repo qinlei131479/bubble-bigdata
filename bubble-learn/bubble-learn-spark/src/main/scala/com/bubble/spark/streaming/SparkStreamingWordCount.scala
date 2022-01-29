@@ -43,10 +43,11 @@ object SparkStreamingWordCount {
         .getInstance("yyyy-MM-dd HH:mm:ss")
         .format(batchTime.milliseconds)
       println("-----------------")
-      println(s"time:${formatTime}")
+      println(s"time:$formatTime")
       println("-----------------")
       if (!resultRDD.isEmpty()) {
-        resultRDD.coalesce(1).foreachPartition(iter => iter.foreach(println))
+        resultRDD.coalesce(1)
+          .foreachPartition(iter => iter.foreach(println))
       }
     }
     ssc.start()
