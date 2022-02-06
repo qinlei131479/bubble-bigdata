@@ -12,4 +12,8 @@
     <artifactId>bubble-common</artifactId>
     <description>Hadoop 公共模块</description>
 
+    <modules>
+        <module>bubble-common-core</module>
+    </modules>
+
 </project>
