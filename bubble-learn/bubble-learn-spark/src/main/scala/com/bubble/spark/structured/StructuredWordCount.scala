@@ -1,4 +1,4 @@
-package com.bubble.spark.structed
+package com.bubble.spark.structured
 
 import org.apache.spark.sql.streaming.{OutputMode, StreamingQuery}
 import org.apache.spark.sql.{DataFrame, SparkSession}
