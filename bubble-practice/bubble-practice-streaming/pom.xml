@@ -3,13 +3,14 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <artifactId>bubble-learn</artifactId>
+        <artifactId>bubble-practice</artifactId>
         <groupId>com.bubble</groupId>
         <version>1.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
-    <artifactId>bubble-learn-ads</artifactId>
-    <description>Hadoop大数据 SparkSQL ADS离线项目实战</description>
+    <packaging>jar</packaging>
+    <artifactId>bubble-practice-streaming</artifactId>
+    <description>Spark实战之百度搜索风云榜</description>
 
     <dependencies>
         <!-- scala-library -->
@@ -22,6 +23,12 @@
         <dependency>
             <groupId>org.apache.spark</groupId>
             <artifactId>spark-core_${scala.binary.version}</artifactId>
+            <version>${spark.version}</version>
+        </dependency>
+        <!-- spark SQL 集成Hive -->
+        <dependency>
+            <groupId>org.apache.spark</groupId>
+            <artifactId>spark-hive_${scala.binary.version}</artifactId>
             <version>${spark.version}</version>
         </dependency>
         <!-- spark-sql -->
@@ -46,24 +53,25 @@
             <artifactId>janino</artifactId>
             <version>${spark.janino.version}</version>
         </dependency>
-        <!-- spark SQL 集成Hive -->
+        <!-- Spark Streaming 依赖 -->
         <dependency>
             <groupId>org.apache.spark</groupId>
-            <artifactId>spark-hive_${scala.binary.version}</artifactId>
+            <artifactId>spark-streaming_${scala.binary.version}</artifactId>
             <version>${spark.version}</version>
-            <!-- Could not find artifact org.glassfish:javax.el:pom:3.0.1-b06-SNAPSHOT in public -->
-            <exclusions>
-                <exclusion>
-                    <groupId>org.glassfish</groupId>
-                    <artifactId>javax.el</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.eclipse.jetty</groupId>
-                    <artifactId>jetty-runner</artifactId>
-                </exclusion>
-            </exclusions>
         </dependency>
-
+        <!-- Spark Streaming 与Kafka 0.10.0 集成依赖-->
+        <dependency>
+            <groupId>org.apache.spark</groupId>
+            <artifactId>spark-streaming-kafka-0-10_${scala.binary.version}
+            </artifactId>
+            <version>${spark.version}</version>
+        </dependency>
+        <!-- Kafka Client 依赖 -->
+        <dependency>
+            <groupId>org.apache.kafka</groupId>
+            <artifactId>kafka-clients</artifactId>
+            <version>${kafka.version}</version>
+        </dependency>
         <!-- hadoop-client -->
         <dependency>
             <groupId>org.apache.hadoop</groupId>
@@ -76,6 +84,12 @@
             <artifactId>hadoop-auth</artifactId>
             <version>${hadoop.version}</version>
         </dependency>
+        <!-- hanlp -->
+        <dependency>
+            <groupId>com.hankcs</groupId>
+            <artifactId>hanlp</artifactId>
+            <version>${hanlp.version}</version>
+        </dependency>
         <!-- mysql-connector-java 8 -->
         <dependency>
             <groupId>mysql</groupId>
@@ -87,12 +101,6 @@
             <groupId>org.lionsoul</groupId>
             <artifactId>ip2region</artifactId>
             <version>${ip2region.version}</version>
-        </dependency>
-        <!-- 读取配置文件 -->
-        <dependency>
-            <groupId>com.typesafe</groupId>
-            <artifactId>config</artifactId>
-            <version>${typesafe.config.version}</version>
         </dependency>
     </dependencies>
 

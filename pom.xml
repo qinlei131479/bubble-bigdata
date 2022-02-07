@@ -13,6 +13,7 @@
     <modules>
         <module>bubble-common</module>
         <module>bubble-learn</module>
+        <module>bubble-practice</module>
     </modules>
 
     <properties>
@@ -30,7 +31,7 @@
         <mysql.version>8.0.27</mysql.version>
         <hbase.version>2.4.9</hbase.version>
         <ip2region.version>1.7.2</ip2region.version>
-        <typesafe.config.version>1.4.1</typesafe.config.version>
+        <typesafe-config.version>1.4.1</typesafe-config.version>
 
         <lombok.version>1.18.8</lombok.version>
         <hutool.version>5.4.7</hutool.version>
