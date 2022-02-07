@@ -16,11 +16,11 @@ object BaiduSearchLogUpdateState {
     val ssc: StreamingContext = StreamingContextUtil.getStreamingContext(this.getClass, 5)
 
     // TODO: 设置检查点目录，存储以前的状态数据
-    ssc.checkpoint(s"spark/datas/baidu-search-logs/state-1001-${System.nanoTime()}")
+    ssc.checkpoint(s"datas/spark/baidu-search-logs/state-1001-${System.nanoTime()}")
 
     // 2. 从Kafka消费数据，使用Kafka New Consumer API
     val kafkaDStream: DStream[ConsumerRecord[String, String]] = KafkaUtil
-      .consumerKafka(ssc, "baidu-search-log")
+      .consumerKafka(ssc, "baidu-search-logs")
     // 3. 对每批次的数据进行搜索词次数统计
     val reduceDStream: DStream[(String, Int)] = kafkaDStream.transform { rdd =>
       // TODO： 数据格式 -> 9ff75446e7822928,106.90.139.4,20200919174620234,美国纽约州发生枪击案

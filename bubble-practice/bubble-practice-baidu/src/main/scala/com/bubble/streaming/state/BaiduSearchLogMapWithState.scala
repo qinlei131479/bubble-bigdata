@@ -3,8 +3,8 @@ package com.bubble.streaming.state
 import com.bubble.streaming.utils.{KafkaUtil, StreamingContextUtil}
 import org.apache.kafka.clients.consumer.ConsumerRecord
 import org.apache.spark.rdd.RDD
-import org.apache.spark.streaming.{State, StateSpec, StreamingContext}
 import org.apache.spark.streaming.dstream.DStream
+import org.apache.spark.streaming.{State, StateSpec, StreamingContext}
 
 /**
  * 实时消费Kafka Topic数据，累加统计各个搜索词的搜索次数，实现百度搜索风云榜
@@ -16,11 +16,11 @@ object BaiduSearchLogMapWithState {
     val ssc: StreamingContext = StreamingContextUtil.getStreamingContext(this.getClass, 5)
 
     // TODO: 设置检查点目录，存储以前的状态数据
-    ssc.checkpoint(s"spark/datas/baidu-search-logs/state-1001-${System.nanoTime()}")
+    ssc.checkpoint(s"datas/spark/baidu-search-logs/state-1001-${System.nanoTime()}")
 
     // 2. 从Kafka消费数据，使用Kafka New Consumer API
     val kafkaDStream: DStream[ConsumerRecord[String, String]] = KafkaUtil
-      .consumerKafka(ssc, "baidu-search-log")
+      .consumerKafka(ssc, "baidu-search-logs")
     // 3. 对每批次的数据进行搜索词次数统计
     val reduceDStream: DStream[(String, Int)] = kafkaDStream.transform { rdd =>
       // TODO： 数据格式 -> 9ff75446e7822928,106.90.139.4,20200919174620234,美国纽约州发生枪击案

@@ -20,8 +20,8 @@ object BaiduSearchLogEtlHdfs {
     val ssc: StreamingContext = StreamingContextUtil.getStreamingContext(this.getClass, 10)
     // 从Kafka消费数据，采用New Consumer API方式
     val kafkaDStream: DStream[ConsumerRecord[String, String]] = KafkaUtil
-      .consumerKafka(ssc, "baidu-search-log")
-    // 发布式缓存
+      .consumerKafka(ssc, "baidu-search-logs")
+    // 分布式缓存
     ssc.sparkContext.addFile("datas/spark/dataset/ip2region.db")
 
     // TODO: 对数据进行ETL：解析IP地址为省份和城市，最终保存至HDFS

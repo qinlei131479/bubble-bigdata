@@ -92,7 +92,7 @@ object MockBaiduSearchLogs {
     )
     // 发送Kafka Topic
     val props = new Properties()
-    props.put("bootstrap.servers", "master01:9092,master02:9092")
+    props.put("bootstrap.servers", "master01:9092,node01:9092")
     props.put("acks", "1")
     props.put("retries", "3")
     props.put("key.serializer", classOf[StringSerializer].getName)
@@ -111,7 +111,7 @@ object MockBaiduSearchLogs {
       println(searchLog.toString)
       Thread.sleep(100 + random.nextInt(100))
 
-      val record = new ProducerRecord[String, String]("baidu-search-log", searchLog.toString)
+      val record = new ProducerRecord[String, String]("baidu-search-logs", searchLog.toString)
       producer.send(record)
     }
     // 关闭连接

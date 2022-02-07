@@ -35,7 +35,7 @@ object StreamingOffsetsCkpoint {
       // i.位置策略
       val locationStrategy: LocationStrategy = LocationStrategies.PreferConsistent
       // ii.读取哪些Topic数据
-      val topics = Array("baidu-search-log")
+      val topics = Array("baidu-search-logs")
       // iii.消费Kafka 数据配置参数
       val kafkaParams = Map[String, Object](
         "bootstrap.servers" -> "master01:9092",
