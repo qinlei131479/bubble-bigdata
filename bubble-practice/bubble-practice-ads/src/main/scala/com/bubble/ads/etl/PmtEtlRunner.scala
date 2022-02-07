@@ -1,7 +1,8 @@
 package com.bubble.ads.etl
 
-import com.bubble.ads.config.AppConfig
-import com.bubble.ads.utils.{IpUtil, SparkUtil}
+import bubble.common.core.config.ApplicationConfig
+import bubble.common.core.entity.Region
+import bubble.common.core.utils.{IpUtil, SparkSessionUtil}
 import org.apache.spark.SparkFiles
 import org.apache.spark.rdd.RDD
 import org.apache.spark.sql.functions._
@@ -25,7 +26,7 @@ object PmtEtlRunner {
   def processData(dataFrame: DataFrame): DataFrame = {
     val spark: SparkSession = dataFrame.sparkSession
     // TODO：将数据字典文件进行分布式缓存
-    spark.sparkContext.addFile(AppConfig.IP_DATA_REGION_PATH)
+    spark.sparkContext.addFile(ApplicationConfig.IP_DATA_REGION_PATH)
     val rowsRDD: RDD[Row] = dataFrame.rdd.mapPartitions { iter =>
       val searcher: DbSearcher = new DbSearcher(new DbConfig(), SparkFiles.get("ip2region.db"))
       iter.map { row =>
@@ -77,9 +78,9 @@ object PmtEtlRunner {
     System.setProperty("user.name", "root")
     System.setProperty("HADOOP_USER_NAME", "root")
     // TODO：1、创建SparkSession对象，导入隐式转换
-    val spark: SparkSession = SparkUtil.createSparkSession(this.getClass)
+    val spark: SparkSession = SparkSessionUtil.createSparkSession(this.getClass)
     // TODO：2、从文件（json）系统加载业务数据
-    val adsDF: DataFrame = spark.read.json(AppConfig.DATAS_PATH)
+    val adsDF: DataFrame = spark.read.json(ApplicationConfig.DATAS_PATH)
     //    adsDF.show(20,truncate = false)
     // TODO：3、解析IP转换为省份和城市
     val etlDF: DataFrame = processData(adsDF)

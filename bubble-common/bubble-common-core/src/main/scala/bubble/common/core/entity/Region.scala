@@ -1,4 +1,4 @@
-package com.bubble.ads.etl
+package bubble.common.core.entity
 
 /**
  * 封装解析IP地址值 Region

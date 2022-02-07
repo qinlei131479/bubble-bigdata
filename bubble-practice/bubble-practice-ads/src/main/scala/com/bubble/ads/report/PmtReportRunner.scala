@@ -1,6 +1,6 @@
 package com.bubble.ads.report
 
-import com.bubble.ads.utils.SparkUtil
+import bubble.common.core.utils.SparkSessionUtil
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.functions._
 import org.apache.spark.sql.{DataFrame, SparkSession}
@@ -23,7 +23,7 @@ object PmtReportRunner extends Logging {
     System.setProperty("user.name", "root")
     System.setProperty("HADOOP_USER_NAME", "root")
     // TODO：1、创建SparkSession对象，导入隐式转换
-    val spark: SparkSession = SparkUtil.createSparkSession(this.getClass)
+    val spark: SparkSession = SparkSessionUtil.createSparkSession(this.getClass)
     import spark.implicits._
     // TODO：2. 从Hive表中加载广告ETL数据
     val pmtDF: DataFrame = spark.read

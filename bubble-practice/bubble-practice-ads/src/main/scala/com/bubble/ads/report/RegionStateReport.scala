@@ -1,6 +1,6 @@
 package com.bubble.ads.report
 
-import com.bubble.ads.config.AppConfig
+import bubble.common.core.config.ApplicationConfig
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.types.StringType
 import org.apache.spark.sql.{DataFrame, Row, SaveMode}
@@ -58,16 +58,16 @@ object RegionStateReport extends Logging {
    */
   def saveToMySQL(datas: Iterator[Row]): Unit = {
     // a. 加载驱动类
-    Class.forName(AppConfig.MYSQL_JDBC_DRIVER)
+    Class.forName(ApplicationConfig.MYSQL_JDBC_DRIVER)
     // 声明变量
     var conn: Connection = null
     var pstmt: PreparedStatement = null
     try {
       // b. 获取连接
       conn = DriverManager.getConnection(
-        AppConfig.MYSQL_JDBC_URL,
-        AppConfig.MYSQL_JDBC_USERNAME,
-        AppConfig.MYSQL_JDBC_PASSWORD
+        ApplicationConfig.MYSQL_JDBC_URL,
+        ApplicationConfig.MYSQL_JDBC_USERNAME,
+        ApplicationConfig.MYSQL_JDBC_PASSWORD
       )
       // c. 获取PreparedStatement对象
       val insertSql =
@@ -116,10 +116,10 @@ object RegionStateReport extends Logging {
       .mode(SaveMode.Append)
       .format("jdbc")
       // 设置MySQL数据库相关属性
-      .option("driver", AppConfig.MYSQL_JDBC_DRIVER)
-      .option("url", AppConfig.MYSQL_JDBC_URL)
-      .option("user", AppConfig.MYSQL_JDBC_USERNAME)
-      .option("password", AppConfig.MYSQL_JDBC_PASSWORD)
+      .option("driver", ApplicationConfig.MYSQL_JDBC_DRIVER)
+      .option("url", ApplicationConfig.MYSQL_JDBC_URL)
+      .option("user", ApplicationConfig.MYSQL_JDBC_USERNAME)
+      .option("password", ApplicationConfig.MYSQL_JDBC_PASSWORD)
       .option("dbtable", "hadoop.region_stat_analysis")
       .save()
   }

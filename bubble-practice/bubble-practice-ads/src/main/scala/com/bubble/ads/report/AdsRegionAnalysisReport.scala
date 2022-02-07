@@ -1,6 +1,6 @@
 package com.bubble.ads.report
 
-import com.bubble.ads.config.AppConfig
+import bubble.common.core.config.ApplicationConfig
 import org.apache.spark.sql.types.StringType
 import org.apache.spark.sql.{DataFrame, SaveMode, SparkSession}
 
@@ -23,10 +23,10 @@ object AdsRegionAnalysisReport {
       .mode(SaveMode.Append)
       .format("jdbc")
       // 设置MySQL数据库相关属性
-      .option("driver", AppConfig.MYSQL_JDBC_DRIVER)
-      .option("url", AppConfig.MYSQL_JDBC_URL)
-      .option("user", AppConfig.MYSQL_JDBC_USERNAME)
-      .option("password", AppConfig.MYSQL_JDBC_PASSWORD)
+      .option("driver", ApplicationConfig.MYSQL_JDBC_DRIVER)
+      .option("url", ApplicationConfig.MYSQL_JDBC_URL)
+      .option("user", ApplicationConfig.MYSQL_JDBC_USERNAME)
+      .option("password", ApplicationConfig.MYSQL_JDBC_PASSWORD)
       .option("dbtable", "hadoop.ads_region_analysis")
       .save()
   }
