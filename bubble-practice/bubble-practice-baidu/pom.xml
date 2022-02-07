@@ -9,7 +9,7 @@
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <packaging>jar</packaging>
-    <artifactId>bubble-practice-streaming</artifactId>
+    <artifactId>bubble-practice-baidu</artifactId>
     <description>Spark实战之百度搜索风云榜</description>
 
     <dependencies>

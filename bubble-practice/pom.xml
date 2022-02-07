@@ -13,6 +13,6 @@
 
     <modules>
         <module>bubble-practice-ads</module>
-        <module>bubble-practice-streaming</module>
+        <module>bubble-practice-baidu</module>
     </modules>
 </project>
