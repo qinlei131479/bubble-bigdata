@@ -1,7 +1,7 @@
 package com.bubble.iot.mock
 
 import com.bubble.iot.entity.DeviceData
-import com.bubble.iot.utils.KafkaUtil
+import com.bubble.order.utils.KafkaUtil
 import org.apache.kafka.clients.producer.ProducerRecord
 import org.json4s.jackson.Json
 

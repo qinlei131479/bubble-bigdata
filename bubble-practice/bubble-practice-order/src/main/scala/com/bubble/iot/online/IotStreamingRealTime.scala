@@ -3,7 +3,7 @@ package com.bubble.iot.online
 import bubble.common.core.utils.SparkSessionUtil
 import com.alibaba.fastjson.JSON
 import com.bubble.iot.entity.DeviceData
-import com.bubble.iot.utils.KafkaUtil
+import com.bubble.order.utils.KafkaUtil
 import org.apache.spark.sql.expressions.scalalang.typed.{avg, count}
 import org.apache.spark.sql.streaming.{OutputMode, StreamingQuery}
 import org.apache.spark.sql.{DataFrame, Dataset, SparkSession}

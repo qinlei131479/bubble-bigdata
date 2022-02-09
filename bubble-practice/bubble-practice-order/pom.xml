@@ -17,6 +17,19 @@
             <artifactId>bubble-common-core</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <!-- Spark Streaming 依赖 -->
+        <dependency>
+            <groupId>org.apache.spark</groupId>
+            <artifactId>spark-streaming_${scala.binary.version}</artifactId>
+            <version>${spark.version}</version>
+        </dependency>
+        <!-- Spark Streaming 与Kafka 0.10.0 集成依赖-->
+        <dependency>
+            <groupId>org.apache.spark</groupId>
+            <artifactId>spark-streaming-kafka-0-10_${scala.binary.version}
+            </artifactId>
+            <version>${spark.version}</version>
+        </dependency>
         <!-- Structured Streaming + Kafka  依赖 -->
         <dependency>
             <groupId>org.apache.spark</groupId>

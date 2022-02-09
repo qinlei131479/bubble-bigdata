@@ -1,7 +1,7 @@
 package com.bubble.iot.online
 
 import bubble.common.core.utils.SparkSessionUtil
-import com.bubble.iot.utils.KafkaUtil
+import com.bubble.order.utils.KafkaUtil
 import org.apache.spark.sql.streaming.{OutputMode, StreamingQuery}
 import org.apache.spark.sql.types.{DoubleType, LongType}
 import org.apache.spark.sql.{DataFrame, SparkSession}

@@ -1,8 +1,9 @@
 package com.bubble.order.mock
 
 import bubble.common.core.utils.{CommonUtil, IpUtil}
-import com.bubble.iot.utils.KafkaUtil
+import com.bubble.order.config.AppConfig
 import com.bubble.order.entity.OrderRecord
+import com.bubble.order.utils.KafkaUtil
 import org.apache.kafka.clients.producer.{KafkaProducer, ProducerRecord}
 import org.json4s.jackson.Json
 
@@ -47,7 +48,7 @@ object MockOrderProducer {
           val orderJson = new Json(org.json4s.DefaultFormats).write(orderRecord)
           println(orderJson)
           // 4. 构建ProducerRecord对象
-          val record = new ProducerRecord[String, String]("orderTopic", orderJson)
+          val record = new ProducerRecord[String, String](AppConfig.KAFKA_SOURCE_TOPICS, orderJson)
           // 5. 发送数据：def send(messages: KeyedMessage[K,V]*), 将数据发送到Topic
           producer.send(record)
         }
