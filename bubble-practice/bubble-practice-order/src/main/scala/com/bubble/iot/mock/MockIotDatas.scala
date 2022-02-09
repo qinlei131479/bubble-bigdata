@@ -1,4 +1,4 @@
-package com.bubble.iot
+package com.bubble.iot.mock
 
 import com.bubble.iot.entity.DeviceData
 import org.apache.kafka.clients.producer.{KafkaProducer, ProducerRecord}

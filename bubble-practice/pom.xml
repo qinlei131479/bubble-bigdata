@@ -14,6 +14,6 @@
     <modules>
         <module>bubble-practice-ads</module>
         <module>bubble-practice-baidu</module>
-        <module>bubble-practice-iot</module>
+        <module>bubble-practice-order</module>
     </modules>
 </project>
