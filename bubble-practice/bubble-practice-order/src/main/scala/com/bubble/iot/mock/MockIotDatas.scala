@@ -1,11 +1,10 @@
 package com.bubble.iot.mock
 
 import com.bubble.iot.entity.DeviceData
-import org.apache.kafka.clients.producer.{KafkaProducer, ProducerRecord}
-import org.apache.kafka.common.serialization.StringSerializer
+import com.bubble.iot.utils.KafkaUtil
+import org.apache.kafka.clients.producer.ProducerRecord
 import org.json4s.jackson.Json
 
-import java.util.Properties
 import scala.util.Random
 
 /**
@@ -17,19 +16,12 @@ import scala.util.Random
 object MockIotDatas {
 
   def main(args: Array[String]): Unit = {
-    // 发送Kafka Topic
-    val props = new Properties()
-    props.put("bootstrap.servers", "master01:9092")
-    props.put("acks", "1")
-    props.put("retries", "3")
-    props.put("key.serializer", classOf[StringSerializer].getName)
-    props.put("value.serializer", classOf[StringSerializer].getName)
-    val producer = new KafkaProducer[String, String](props)
+    //构建生产者
+    val producer = KafkaUtil.buildKafkaProducer()
 
     val deviceTypes = Array(
       "db", "bigdata", "kafka", "route", "bigdata", "db", "bigdata", "bigdata", "bigdata"
     )
-
     val random: Random = new Random()
     while (true) {
       val index: Int = random.nextInt(deviceTypes.length)
