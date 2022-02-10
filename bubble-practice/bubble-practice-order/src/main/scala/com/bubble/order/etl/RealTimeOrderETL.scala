@@ -12,6 +12,7 @@ import org.apache.spark.sql.{DataFrame, Dataset, Row, SparkSession}
 import org.lionsoul.ip2region.{DataBlock, DbConfig, DbSearcher}
 
 /**
+ * 第二步：过滤转换ETL到kafka另外一个topic
  * 订单数据实时ETL：
  * 实时从Kafka Topic 消费数据，进行过滤转换ETL，将其发送Kafka Topic，以便实时处理
  * TODO：基于StructuredStreaming实现，Kafka作为Source和Sink

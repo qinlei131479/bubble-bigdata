@@ -10,7 +10,7 @@ import org.json4s.jackson.Json
 import scala.util.Random
 
 /**
- * 模拟生产订单数据，发送到Kafka Topic中
+ * 第一步：模拟生产订单数据，发送到Kafka Topic中
  * Topic中每条数据Message类型为String，以JSON格式数据发送
  * 数据转换：
  * 将Order类实例对象转换为JSON格式字符串数据（可以使用json4s类库）
