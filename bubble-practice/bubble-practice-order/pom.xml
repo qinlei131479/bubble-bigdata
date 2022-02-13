@@ -38,11 +38,11 @@
             <version>${spark.version}</version>
         </dependency>
         <!-- Jedis 依赖 -->
-        <dependency>
-            <groupId>redis.clients</groupId>
-            <artifactId>jedis</artifactId>
-            <version>${jedis.version}</version>
-        </dependency>
+        <!--        <dependency>-->
+        <!--            <groupId>redis.clients</groupId>-->
+        <!--            <artifactId>jedis</artifactId>-->
+        <!--            <version>${jedis.version}</version>-->
+        <!--        </dependency>-->
         <!-- janino在spark-sql版本冲突引入，不支持当前最新版本 -->
         <dependency>
             <groupId>org.codehaus.janino</groupId>
@@ -77,6 +77,10 @@
             <version>${spark.version}</version>
             <!--  <scope>test</scope>-->
         </dependency>
-
+        <dependency>
+            <groupId>com.redislabs</groupId>
+            <artifactId>spark-redis_${scala.binary.version}</artifactId>
+            <version>3.0.0</version>
+        </dependency>
     </dependencies>
 </project>
