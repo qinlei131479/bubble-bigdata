@@ -8,7 +8,7 @@ import org.apache.spark.sql._
 import org.apache.spark.sql.expressions.UserDefinedFunction
 import org.apache.spark.sql.functions._
 import org.apache.spark.sql.streaming.OutputMode
-import org.apache.spark.sql.types.DoubleType
+import org.apache.spark.sql.types.{DataTypes, DoubleType}
 
 /**
  * * 实时订单报表：
@@ -39,7 +39,8 @@ object RealTimeOrderReport {
     // b. 业务计算
     val resultStreamDF: Dataset[Row] = orderStreamDF
       // 累加统计订单销售额总额
-      .agg(sum($"money").as("total_amt"))
+      .agg(sum($"money").cast(DataTypes.createDecimalType(10, 2))
+        .as("total_amt"))
       .withColumn("total", lit("global"))
     // c. 输出Redis及启动流式应用
     resultStreamDF.writeStream
@@ -83,7 +84,8 @@ object RealTimeOrderReport {
     val resultStreamDF: Dataset[Row] = orderStreamDF
       // 按照省份province分组，求和
       .groupBy($"province")
-      .agg(sum($"money").as("total_amt"))
+      .agg(sum($"money").cast(DataTypes.createDecimalType(10, 2))
+        .as("total_amt"))
     // c. 输出Redis及启动流式应用
     resultStreamDF
       .writeStream
@@ -137,7 +139,8 @@ object RealTimeOrderReport {
       .filter(city_is_contains($"city"))
       // 按照省份province分组，求和
       .groupBy($"city")
-      .agg(sum($"money").as("total_amt"))
+      .agg(sum($"money").cast(DataTypes.createDecimalType(10, 2))
+        .as("total_amt"))
     // c. 输出Redis及启动流式应用
     resultStreamDF.writeStream
       .outputMode(OutputMode.Update())
