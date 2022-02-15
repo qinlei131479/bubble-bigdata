@@ -7,7 +7,7 @@ import org.apache.spark.broadcast.Broadcast
 import org.apache.spark.sql._
 import org.apache.spark.sql.expressions.UserDefinedFunction
 import org.apache.spark.sql.functions._
-import org.apache.spark.sql.streaming.OutputMode
+import org.apache.spark.sql.streaming.{OutputMode, StreamingQuery}
 import org.apache.spark.sql.types.{DataTypes, DoubleType}
 
 /**
@@ -33,7 +33,7 @@ object RealTimeOrderReport {
    * @param orderStreamDF DataFrame
    * @return
    */
-  def reportAmtTotal(orderStreamDF: DataFrame) = {
+  def reportAmtTotal(orderStreamDF: DataFrame): StreamingQuery = {
     // a. 导入隐式转换
     import orderStreamDF.sparkSession.implicits._
     // b. 业务计算
@@ -77,7 +77,7 @@ object RealTimeOrderReport {
    * @param orderStreamDF DataFrame
    * @return
    */
-  def reportAmtProvince(orderStreamDF: DataFrame) = {
+  def reportAmtProvince(orderStreamDF: DataFrame): StreamingQuery = {
     // a. 导入隐式转换
     import orderStreamDF.sparkSession.implicits._
     // b. 业务计算
@@ -122,7 +122,7 @@ object RealTimeOrderReport {
    * @param orderStreamDF DataFrame
    * @return
    */
-  def reportAmtCity(orderStreamDF: DataFrame) = {
+  def reportAmtCity(orderStreamDF: DataFrame): StreamingQuery = {
     // a. 导入隐式转换
     val session: SparkSession = orderStreamDF.sparkSession
     import session.implicits._
