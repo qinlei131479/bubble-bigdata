@@ -58,6 +58,8 @@ object RealTimeOrder2Es {
       .option("es.port", "9200")
       .option("es.net.http.auth.user", "elsearch")
       .option("es.net.http.auth.pass", "123456")
+      .option("es.nodes.wan.only", "true")
+      .option("es.http.timeout", "100ms")
       .option("es.index.auto.create", AppConfig.ES_INDEX_AUTO_CREATE)
       .option("es.write.operation", AppConfig.ES_WRITE_OPERATION)
       .option("es.mapping.id", AppConfig.ES_MAPPING_ID)
