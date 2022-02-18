@@ -82,5 +82,11 @@
             <artifactId>spark-redis_${scala.binary.version}</artifactId>
             <version>3.0.0</version>
         </dependency>
+        <!-- hbase-client -->
+        <dependency>
+            <groupId>org.apache.hbase</groupId>
+            <artifactId>hbase-client</artifactId>
+            <version>${hbase.version}</version>
+        </dependency>
     </dependencies>
 </project>
