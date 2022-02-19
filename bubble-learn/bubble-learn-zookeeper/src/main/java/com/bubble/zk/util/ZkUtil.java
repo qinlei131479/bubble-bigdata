@@ -16,8 +16,8 @@ public class ZkUtil {
 	/**
 	 * 注意:逗号前后不能有空格
 	 */
-	private final static String CONNECT_STRING = "master01:2181,node01:2181,node02:2181";
-	private final static int SESSION_TIMEOUT = 2000;
+	public final static String CONNECT_STRING = "master01:2181,node01:2181,node02:2181";
+	public final static int SESSION_TIMEOUT = 2000;
 	private static ZooKeeper zkClient = null;
 
 	/**
