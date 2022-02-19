@@ -16,7 +16,7 @@ import com.bubble.zk.util.ZkUtil;
  * @date ：Created in 2022/2/19 9:16 下午
  */
 public class CuratorLockTest {
-	private String rootNode = "/locks";
+	private static final String ROOT_NODE = "/locks";
 
 	public static void main(String[] args) {
 		new CuratorLockTest().test();
@@ -27,9 +27,9 @@ public class CuratorLockTest {
 	 */
 	private void test() {
 		// 创建分布式锁 1
-		final InterProcessLock lock1 = new InterProcessMutex(getCuratorFramework(), rootNode);
+		final InterProcessLock lock1 = new InterProcessMutex(getCuratorFramework(), ROOT_NODE);
 		// 创建分布式锁 2
-		final InterProcessLock lock2 = new InterProcessMutex(getCuratorFramework(), rootNode);
+		final InterProcessLock lock2 = new InterProcessMutex(getCuratorFramework(), ROOT_NODE);
 		new Thread(() -> {
 			try {
 				lock1.acquire();
@@ -67,7 +67,7 @@ public class CuratorLockTest {
 	/**
 	 * 构建CuratorFramework客户端
 	 * 
-	 * @return
+	 * @return zookeeper客户端
 	 */
 	private CuratorFramework getCuratorFramework() {
 		// 重试策略，初试时间 3 秒，重试 3 次
