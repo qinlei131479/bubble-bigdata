@@ -42,11 +42,11 @@ public class ZkUtil {
 	 *             异常
 	 */
 	public static ZooKeeper getConnect(Watcher watcher) throws IOException {
-		if (zkClient == null) {
-			synchronized (ZkUtil.class) {
-				zkClient = new ZooKeeper(CONNECT_STRING, SESSION_TIMEOUT, watcher);
-			}
-		}
-		return zkClient;
+		// if (zkClient == null) {
+		// // synchronized (ZkUtil.class) {
+		// zkClient = new ZooKeeper(CONNECT_STRING, SESSION_TIMEOUT, watcher);
+		// // }
+		// }
+		return new ZooKeeper(CONNECT_STRING, SESSION_TIMEOUT, watcher);
 	}
 }
