@@ -16,6 +16,7 @@
         <module>bubble-learn-mapreduce</module>
         <module>bubble-learn-hbase</module>
         <module>bubble-learn-spark</module>
+        <module>bubble-learn-zookeeper</module>
     </modules>
 
 </project>
