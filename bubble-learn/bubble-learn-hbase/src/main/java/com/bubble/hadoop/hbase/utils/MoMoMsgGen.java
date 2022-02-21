@@ -33,7 +33,7 @@ import cn.hutool.core.date.DateUtil;
 public class MoMoMsgGen {
 
 	public static void main(String[] args) throws IOException {
-		Map<String, List<String>> msgList = ExcelReaderUtil.readXlsx("datas/hbase/测试数据集.xlsx", "陌陌数据");
+		Map<String, List<String>> msgList = ExcelReaderUtil.readXlsx("datas/learn/hbase/测试数据集.xlsx", "陌陌数据");
 		System.out.println(getRowkey(getOneMsg(msgList)));
 
 		// 获取Hbase连接

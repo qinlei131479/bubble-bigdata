@@ -17,6 +17,7 @@
         <module>bubble-learn-hbase</module>
         <module>bubble-learn-spark</module>
         <module>bubble-learn-zookeeper</module>
+        <module>bubble-learn-elasticsearch</module>
     </modules>
 
 </project>

@@ -40,6 +40,7 @@
         <jedis.version>4.0.1</jedis.version>
         <elasticsearch.version>7.15.2</elasticsearch.version>
         <curator.version>5.2.0</curator.version>
+        <fastjson.version>1.2.79</fastjson.version>
     </properties>
 
     <dependencyManagement>
