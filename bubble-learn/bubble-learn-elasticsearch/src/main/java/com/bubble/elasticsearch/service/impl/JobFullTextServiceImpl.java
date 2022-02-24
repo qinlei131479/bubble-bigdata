@@ -220,7 +220,7 @@ public class JobFullTextServiceImpl implements JobFullTextService {
 		// 8. 将结果封装到Map结构中（带有分页信息）
 		// a) total -> 使用SearchHits.getTotalHits().value获取到所有的记录数
 		// b) content -> 当前分页中的数据
-		Map<String, Object> result = new HashMap<>();
+		Map<String, Object> result = new HashMap<>(16);
 		result.put("total", hits.getTotalHits().value);
 		result.put("content", jobDetailList);
 		return result;
@@ -229,7 +229,7 @@ public class JobFullTextServiceImpl implements JobFullTextService {
 
 	@Override
 	public Map<String, Object> searchByScrollPage(String keywords, String scrollId, int pageSize) throws IOException {
-		Map<String, Object> result = new HashMap<>();
+		Map<String, Object> result = new HashMap<>(16);
 		List<JobDetail> jobList = new ArrayList<>();
 		try {
 			SearchResponse searchResponse = null;

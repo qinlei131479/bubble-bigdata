@@ -13,7 +13,7 @@ import org.elasticsearch.client.RestHighLevelClient;
  * @date ：Created in 2022/2/20 11:17 下午
  */
 public class ElasticsearchUtil {
-	private final static String HOSTNAME = "121.89.200.198";
+	private final static String HOSTNAME = "124.222.227.120";
 	private final static Integer PORT = 9200;
 	private final static String SCHEME = "http";
 
