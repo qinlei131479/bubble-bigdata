@@ -18,6 +18,7 @@
         <module>bubble-learn-spark</module>
         <module>bubble-learn-zookeeper</module>
         <module>bubble-learn-elasticsearch</module>
+        <module>bubble-learn-kafka</module>
     </modules>
 
 </project>
